@@ -67,7 +67,7 @@
     "@stencil/cli": "^5.0.0-alpha.19",
     "@stencil/core": "^5.0.0-alpha.19",
     "@types/eslint": "^9.6.1",
-    "@types/node": "^24.13.3",
+    "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.63.0",
     "@typescript-eslint/parser": "^8.63.0",
     "cspell": "^10.0.1",
