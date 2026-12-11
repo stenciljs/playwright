@@ -3,6 +3,7 @@ import merge from 'deepmerge';
 
 import { loadConfigMeta } from './load-config-meta';
 import { ProcessConstants } from './process-constants';
+import { getStencilCommand } from './resolve-stencil-bin';
 
 // Recursively apply the `Partial` type to all nested object types in the provided generic type
 type DeepPartial<T> = T extends object
@@ -49,7 +50,7 @@ export const createConfig = async (
         baseURL,
       },
       webServer: {
-        command: 'npx stencil build --dev --watch --serve --no-open --testing',
+        command: getStencilCommand('build --dev --watch --serve --no-open --testing', options.cwd ?? process.cwd()),
         url: webServerUrl,
         reuseExistingServer: !!!process.env.CI,
         // Max time to wait for dev server to start before aborting, defaults to 60000 (60 seconds)

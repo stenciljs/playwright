@@ -12,6 +12,10 @@ vi.mock('../load-config-meta', () => ({
   }),
 }));
 
+vi.mock('../resolve-stencil-bin', () => ({
+  getStencilCommand: (args: string) => `stencil ${args}`,
+}));
+
 describe('createConfig', () => {
   it('should create a default config', async () => {
     const config = await createConfig();
@@ -22,7 +26,7 @@ describe('createConfig', () => {
         baseURL: 'http://localhost:3333',
       },
       webServer: {
-        command: 'npx stencil build --dev --watch --serve --no-open --testing',
+        command: 'stencil build --dev --watch --serve --no-open --testing',
         cwd: undefined,
         url: 'http://localhost:3333/ping',
         reuseExistingServer: !process.env.CI,
@@ -47,7 +51,7 @@ describe('createConfig', () => {
         baseURL: 'http://localhost:3333',
       },
       webServer: {
-        command: 'npx stencil build --dev --watch --serve --no-open --testing',
+        command: 'stencil build --dev --watch --serve --no-open --testing',
         cwd: undefined,
         url: 'http://localhost:3333/ping',
         reuseExistingServer: !process.env.CI,
